@@ -1,0 +1,7 @@
+<% content_for :title, "Seats" %>
+
+<h1>Seats</h1>
+
+<div id="seats" class="d-flex flex-column gap-3">
+  <%= render partial: "account/seats/partials/shared/seat", collection: @seats %>
+</div>

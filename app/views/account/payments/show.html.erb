@@ -1,0 +1,26 @@
+<h2 class="fw-bold"><%= t('payments.show.pay_for_seats') %></h2>
+
+<div class="d-flex flex-column justify-content-center align-items-center">
+
+  <% if @payment.seats.any? %>
+    <h2 class="fw-bold"><%= t('payments.show.seats') %></h2>
+    <div class="d-flex flex-row gap-3">
+      <% @payment.seats.each do |seat| %>
+        <%= render partial: "account/payments/partials/shared/seat", locals: { seat: seat } %>
+      <% end %>
+    </div>
+  <% end %>
+  <div class="d-flex gap-3 my-3 h4">
+    <div class="badge text-bg-primary">
+      <%= @payment.amount %> $
+    </div>
+    <div class="badge text-bg-<%= @payment.completed? ? "success" : "warning" %>">
+      <%= t("payments.status.#{@payment.status}") %>
+    </div>
+  </div>
+  <% if @payment.pending? %>
+    <%= button_to t('payments.show.pay_button'), account_payment_pay_for_seats_path(@payment), method: :post, class: "btn btn-primary" %>
+  <% else %>
+    <%= button_tag t('payments.show.paid_successfully'), type: 'button', disabled: true, class: "btn btn-success" %>
+  <% end %>
+</div>

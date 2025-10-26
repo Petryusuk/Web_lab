@@ -1,0 +1,141 @@
+uk:
+  activerecord:
+    attributes:
+      railway_train:
+        name: "Назва"
+        origin: "Станція відправлення"
+        destination: "Станція призначення"
+        departure_time: "Час відправлення"
+        arrival_time: "Час прибуття"
+  navbar:
+    change_language: "Українська"
+    brand: "Потяг"
+    buy_tickets: "Купити квитки"
+    search_trains: "Пошук потягів"
+    about: "Про нас"
+    admin: "Адмін"
+    profile: "Профіль"
+    logout: "Вийти"
+    login: "Увійти"
+    register: "Реєстрація"
+    toggle_navigation: "Перемкнути навігацію"
+    payments: "Оплати"
+  home:
+    index:
+      title: "Ласкаво просимо до системи бронювання потягів"
+      subtitle: "Ваша наступна пригода починається тут — знаходьте найкращі маршрути та бронюйте легко."
+      search_title: "Пошук потягів"
+      from: "Звідки"
+      to: "Куди"
+      select_origin: "Оберіть станцію відправлення"
+      select_destination: "Оберіть станцію призначення"
+      find: "Знайти"
+  footer:
+    author: "Ваків Владислав"
+  about:
+    title: "Ласкаво просимо на борт!"
+    lead: "Відкрийте для себе розумний спосіб подорожувати з нашою електронною системою бронювання квитків на потяги. Забудьте про черги та насолоджуйтеся легким бронюванням — від вибору маршруту до резервування місць і безпечної оплати, все у кілька кліків."
+    simplicity: "Створено з думкою про простоту: наш інтуїтивний інтерфейс допоможе вам зосередитися на головному — плануванні подорожі. У будь-який час доби, наш сервіс працює для вас 24/7."
+    security_title: "Ваша безпека — наш пріоритет."
+    security_text: " Ми використовуємо сучасне шифрування та протоколи безпеки, щоб ваші особисті та платіжні дані завжди були захищені."
+    thank_you: "Дякуємо, що обрали нашу платформу. Ми раді бути частиною вашої наступної пригоди!"
+  railway_trains:
+    index:
+      title: "Потяги"
+      select_origin: "Оберіть станцію відправлення"
+      select_destination: "Оберіть станцію призначення"
+      find: "Знайти"
+      found: "Знайдено: %{count}"
+    show:
+      wagons_title: "Вагони"
+      wagons:
+        one: "вагон"
+        few: "вагони"
+        many: "вагонів"
+        other: "вагони"
+      seats:
+        one: "місце"
+        few: "місця"
+        many: "місць"
+        other: "місця"
+      cheapest_ticket: "Найдешевший квиток"
+  time:
+    formats:
+      long: "%d %B %Y, %H:%M"
+  date:
+    formats:
+      long: "%d %B %Y"
+    month_names:
+      - ~
+      - "січня"
+      - "лютого"
+      - "березня"
+      - "квітня"
+      - "травня"
+      - "червня"
+      - "липня"
+      - "серпня"
+      - "вересня"
+      - "жовтня"
+      - "листопада"
+      - "грудня"
+  seats_form:
+    choosed: "Обрано місць:"
+    summary: "Сума"
+    buy: "Купити місця"
+  payments:
+    index:
+      title: "Оплати"
+      found: "%{count} знайдено"
+      back_to_list: "Повернутися до списку"
+    show:
+      pay_for_seats: "Оплата місць"
+      seats: "Місця"
+      pay_button: "Оплатити місця"
+      paid_successfully: "Успішно оплачено"
+      details: "Деталі оплати"
+      edit: "Редагувати"
+      destroy: "Видалити"
+    seat:
+      seat_number: "Місце %{number}"
+      train_name: "Потяг %{name}"
+      wagon_number: "Вагон %{number}"
+    status:
+      pending: "Очікує"
+      completed: "Оплачено"
+      failed: "Не вдалося"
+  profile:
+    tickets_title: "Ваші квитки"
+    no_tickets: "У вас ще немає квитків."
+    user_info: "Інформація про користувача"
+    edit: "Редагувати"
+    cancel: "Скасувати"
+    pay_for_this_ticket: "Оплатити квиток"
+  devise:
+    registrations:
+      new:
+        title: "Створити новий акаунт"
+        email: "Електронна пошта"
+        password: "Пароль"
+        password_confirmation: "Підтвердження пароля"
+        sign_up: "Зареєструватися"
+      edit:
+        title: "Редагувати акаунт"
+        email: "Електронна пошта"
+        password: "Пароль"
+        password_confirmation: "Підтвердження пароля"
+        current_password: "Поточний пароль"
+        update: "Оновити"
+        unhappy: "Незадоволені?"
+        cancel_my_account: "Видалити акаунт"
+        are_you_sure: "Ви впевнені?"
+        back: "Назад"
+        waiting_confirmation_html: "Очікується підтвердження для: <strong>%{email}</strong>"
+        password_hint: "Мінімум %{count} символів"
+    sessions:
+      new:
+        title: "Увійдіть до свого акаунту"
+        email: "Електронна пошта"
+        password: "Пароль"
+        remember_me: "Запам'ятати мене"
+        sign_in: "Увійти"

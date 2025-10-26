@@ -1,0 +1,25 @@
+<%= link_to account_seat_path(seat), id: dom_id(seat), class: "card p-3 text-decoration-none" do %>
+  <div class="d-flex gap-3">
+
+    <p>
+      <strong>Number:</strong>
+      <%= seat.number %>
+    </p>
+
+    <p>
+      <strong>Wagon:</strong>
+      <%= seat.wagon_id %>
+    </p>
+
+    <p>
+      <strong>Price:</strong>
+      <%= seat.price %>
+    </p>
+
+    <p>
+      <strong>Is paid:</strong>
+      <%= seat.is_paid %>
+    </p>
+
+  </div>
+<% end %>

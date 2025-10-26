@@ -1,0 +1,8 @@
+<%= render "account/seats/partials/shared/seat", seat: @seat %>
+
+<div class="d-flex gap-3 mt-3">
+  <%= link_to "Edit this seat", edit_account_seat_path(@seat), class: "btn btn-outline-info" %>
+  <%= link_to "Back to seats", account_seats_path, class: "btn btn-outline-secondary" %>
+
+  <%= button_to "Destroy this seat", account_seat_path(@seat), method: :delete, class: "btn btn-outline-danger" %>
+</div>

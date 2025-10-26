@@ -1,0 +1,138 @@
+# Files in the config/locales directory are used for internationalization and
+# are automatically loaded by Rails. If you want to use locales other than
+# English, add the necessary files in this directory.
+#
+# To use the locales, use `I18n.t`:
+#
+#     I18n.t "hello"
+#
+# In views, this is aliased to just `t`:
+#
+#     <%= t("hello") %>
+#
+# To use a different locale, set it with `I18n.locale`:
+#
+#     I18n.locale = :es
+#
+# This would use the information in config/locales/es.yml.
+#
+# To learn more about the API, please read the Rails Internationalization guide
+# at https://guides.rubyonrails.org/i18n.html.
+#
+# Be aware that YAML interprets the following case-insensitive strings as
+# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
+# must be quoted to be interpreted as strings. For example:
+#
+#     en:
+#       "yes": yup
+#       enabled: "ON"
+
+en:
+  navbar:
+    change_language: "English"
+    brand: "Train"
+    buy_tickets: "Buy tickets"
+    search_trains: "Search trains"
+    about: "About"
+    admin: "Admin"
+    profile: "Profile"
+    logout: "Logout"
+    login: "Login"
+    register: "Register"
+    toggle_navigation: "Toggle navigation"
+    payments: "Payments"
+  home:
+    index:
+      title: "Welcome to the Railway Booking System"
+      subtitle: "Your next adventure starts here — find the best routes and book with ease."
+      search_title: "Search for trains"
+      from: "From"
+      to: "To"
+      select_origin: "Select origin"
+      select_destination: "Select destination"
+      find: "Find"
+  footer:
+    author: "Vakiv Vladyslav"
+  about:
+    title: "Welcome Aboard!"
+    lead: "Discover a smarter way to travel with our electronic railway ticketing system. Say goodbye to long lines and hello to effortless booking—from route selection to seat reservations and secure payments, all just a few clicks away."
+    simplicity: "Designed with simplicity in mind, our intuitive interface helps you focus on what really matters: planning your journey. Whether it's day or night, our 24/7 service is always ready when you are."
+    security_title: "Your security is our priority."
+    security_text: " We use advanced encryption and safety protocols to ensure that your personal and payment information is always protected."
+    thank_you: "Thank you for choosing our platform. We’re excited to be a part of your next adventure!"
+  railway_trains:
+    index:
+      title: "Railway trains"
+      select_origin: "Select origin"
+      select_destination: "Select destination"
+      find: "Find"
+      found: "%{count} found"
+    show:
+      wagons_title: "Wagons"
+      wagons:
+        one: "wagon"
+        other: "wagons"
+      seats:
+        one: "seat"
+        other: "seats"
+      cheapest_ticket: "Cheapest ticket"
+  seats_form:
+    choosed: "Seats choosed:"
+    summary: "Summary"
+    buy: "Buy Seats"
+  payments:
+    index:
+      title: "Payments"
+      found: "%{count} found"
+      back_to_list: "Back to list"
+    show:
+      pay_for_seats: "Pay for seats"
+      seats: "Seats"
+      pay_button: "Pay for seats"
+      paid_successfully: "Paid successfully"
+      details: "Details"
+      edit: "Edit"
+      destroy: "Delete"
+    seat:
+      seat_number: "Seat %{number}"
+      train_name: "Train %{name}"
+      wagon_number: "Wagon %{number}"
+    status:
+      pending: "Pending"
+      completed: "Paid"
+      failed: "Failed"
+  profile:
+    tickets_title: "Your tickets"
+    no_tickets: "You have no tickets yet."
+    user_info: "User info"
+    edit: "Edit"
+    cancel: "Cancel"
+    pay_for_this_ticket: "Pay for this ticket"
+  devise:
+    registrations:
+      new:
+        title: "Create new account"
+        email: "Email"
+        password: "Password"
+        password_confirmation: "Password confirmation"
+        sign_up: "Sign up"
+      edit:
+        title: "Edit account"
+        email: "Email"
+        password: "Password"
+        password_confirmation: "Password confirmation"
+        current_password: "Current password"
+        update: "Update"
+        unhappy: "Unhappy?"
+        cancel_my_account: "Cancel my account"
+        are_you_sure: "Are you sure?"
+        back: "Back"
+        waiting_confirmation_html: "Currently waiting confirmation for: <strong>%{email}</strong>"
+        password_hint: "%{count} characters minimum"
+    sessions:
+      new:
+        title: "Log in to your account"
+        email: "Email"
+        password: "Password"
+        remember_me: "Remember me"
+        sign_in: "Sign in"

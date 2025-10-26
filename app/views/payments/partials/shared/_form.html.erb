@@ -1,0 +1,17 @@
+<%= simple_form_for(@payment) do |f| %>
+  <div class="mb-3">
+    <%= f.input :amount, label: t('activerecord.attributes.payment.amount'), input_html: { min: 0, step: 0.01 } %>
+  </div>
+  <div class="mb-3">
+    <%= f.input :status, collection: Payment.statuses.keys.map { |s| [t("payments.status.#{s}"), s] }, prompt: t('helpers.select.prompt'), label: t('activerecord.attributes.payment.status') %>
+  </div>
+  <div class="mb-3">
+    <%= f.input :user_id,
+      collection: User.all.map { |u| [u.email, u.id] },
+      label: t('activerecord.attributes.payment.user'),
+      prompt: t('helpers.select.prompt') %>
+  </div>
+  <div class="d-grid">
+    <%= f.button :submit, class: "btn btn-primary" %>
+  </div>
+<% end %>

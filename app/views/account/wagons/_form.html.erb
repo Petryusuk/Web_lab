@@ -1,0 +1,9 @@
+<%= simple_form_for([:account, wagon]) do |f| %>
+
+  <%= f.input :number, as: :integer %>
+  <%= f.input :seat_count, as: :integer %>
+  <%= f.input :default_price %>
+  <%= f.association :railway_train, prompt: "Choose train" %>
+
+  <%= f.button :submit, class: "btn-outline-success" %>
+<% end %>

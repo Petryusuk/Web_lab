@@ -1,0 +1,12 @@
+<% content_for :title, "Editing seat" %>
+
+<h1>Editing seat</h1>
+
+<%= render "form", seat: @seat %>
+
+<br>
+
+<div class="d-flex gap-3">
+  <%= link_to "Show this seat", account_seat_path(@seat), class: "btn btn-outline-info" %>
+  <%= link_to "Back to seats", account_seats_path, class: "btn btn-outline-secondary" %>
+</div>

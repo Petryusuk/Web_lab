@@ -1,0 +1,25 @@
+<div class="d-flex flex-column align-items-center gap-3 mt-5">
+  <i class="bi bi-train-front icon-lg"></i>
+  <h1 class="text-center fw-bold"><%= t('home.index.title') %></h1>
+  <p class="text-center"><%= t('home.index.subtitle') %></p>
+  <div class="mt-5 mb-2 fw-bold h5"><%= t('home.index.search_title') %></div>
+</div>
+
+<%= simple_form_for :search, url: railway_trains_path, method: :get, html: { class: "d-flex flex-column gap-3 align-items-center" } do |f| %>
+  <div class="d-flex gap-3 justify-content-center">
+    <%= f.input :from,
+                label: t('home.index.from'),
+                collection: Route.all,
+                prompt: t('home.index.select_origin'),
+                required: false,
+                input_html: { name: "from" } %>
+
+    <%= f.input :to,
+                label: t('home.index.to'),
+                collection: Route.all,
+                prompt: t('home.index.select_destination'),
+                required: false,
+                input_html: { name: "to" } %>
+  </div>
+  <%= f.button :submit, t('home.index.find'), class: "btn-outline-success w-25" %>
+<% end %>

@@ -1,0 +1,33 @@
+<% content_for :title, t('railway_trains.index.title') %>
+
+<%= simple_form_for :search, url: railway_trains_path, method: :get, html: { class: "d-flex flex-column gap-3" } do |f| %>
+  <div class="d-flex gap-3 align-items-center">
+    <%= f.input :from,
+                label: false,
+                collection: Route.all,
+                prompt: t('railway_trains.index.select_origin'),
+                required: false,
+                input_html: { name: "from" },
+                selected: @query[:from] %>
+
+    <%= f.input :to,
+                label: false,
+                collection: Route.all,
+                prompt: t('railway_trains.index.select_destination'),
+                required: false,
+                input_html: { name: "to" },
+                selected: @query[:to] %>
+    <%= f.button :submit, t('railway_trains.index.find'), class: "btn-outline-success h-fit mb-3" %>
+  </div>
+<% end %>
+
+<div class="d-flex justify-content-between fw-bold">
+  <div class="mb-3 h3 fw-bold"><%= t('railway_trains.index.title') %></div>
+  <div>
+    <%= t('railway_trains.index.found', count: @railway_trains.count) %>
+  </div>
+</div>
+
+<div id="railway_trains" class="d-flex flex-column gap-3">
+  <%= render partial: "railway_trains/partials/shared/railway_train", collection: @railway_trains %>
+</div>

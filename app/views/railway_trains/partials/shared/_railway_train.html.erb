@@ -1,0 +1,53 @@
+<%= link_to railway_train_path(railway_train, locale: I18n.locale), id: dom_id(railway_train), class: "card p-3 text-decoration-none" do %>
+  <h3 class="fw-bold">
+    <i class="bi bi-train-front"></i>
+    <span class="railway-train-name">
+      <%= railway_train.name %>
+    </span>
+  </h3>
+  <div class="d-flex align-items-center gap-3">
+    <div class="card">
+      <div class="card-body d-flex align-items-center gap-2">
+        <span class="material-symbols-outlined">
+          apartment
+        </span>
+        <%= railway_train.origin.title %>
+      </div>
+      <div class="card-footer"><%= l(railway_train.departure_time, format: :long) %></div>
+    </div>
+    <i class="bi bi-arrow-right fs-2"></i>
+    <div class="card">
+      <div class="card-body d-flex align-items-center gap-2">
+        <span class="material-symbols-outlined">
+          apartment
+        </span>
+        <%= railway_train.destination.title %>
+      </div>
+      <div class="card-footer"><%= l(railway_train.arrival_time, format: :long) %></div>
+    </div>
+
+    <div class="card">
+      <div class="card-body d-flex align-items-center gap-2">
+        <i class="bi bi-train-front"></i>
+        <%= railway_train.wagons.count %> <%= t('railway_trains.show.wagons', count: railway_train.wagons.count) %>
+      </div>
+      <div class="card-footer d-flex align-items-center gap-2">
+        <span class="material-symbols-outlined">
+          airline_seat_recline_extra
+        </span>
+        <%= railway_train.seats.count %> <%= t('railway_trains.show.seats', count: railway_train.seats.count) %>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body d-flex align-items-center gap-2">
+        <i class="bi bi-currency-exchange"></i>
+        <%= railway_train.seats.map(&:price).min %> $
+      </div>
+      <div class="card-footer d-flex align-items-center gap-2">
+        <i class="bi bi-graph-down-arrow"></i>
+        <span><%= t('railway_trains.show.cheapest_ticket') %></span>
+      </div>
+    </div>
+  </div>
+<% end %>

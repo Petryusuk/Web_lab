@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid container-lg">
+    <%= link_to t('navbar.brand', default: "Train"), root_path, class: "navbar-brand" %>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="<%= t('navbar.toggle_navigation', default: 'Toggle navigation') %>">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <%= link_to t('navbar.buy_tickets', default: "Buy tickets"), railway_trains_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to t('navbar.search_trains', default: "Search trains"), root_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to t('navbar.about', default: "About"), about_path, class: "nav-link text-body-secondary" %>
+        </li>
+      </ul>
+      <div class="d-flex">
+        <% if user_signed_in? %>
+          <% if current_user.editor? || current_user.admin? %>
+            <%= link_to t('navbar.payments', default: "Payments"), payments_path, class: "btn btn-outline-secondary me-2" %>
+          <% end %>
+          <% if current_user.admin? %>
+            <%= link_to t('navbar.admin', default: "Admin"), account_admin_index_path, class: "btn btn-outline-secondary me-2" %>
+          <% end %>
+          <%= link_to t('navbar.profile', default: "Profile"), account_profile_path, class: "btn btn-outline-success me-2" %>
+          <%= link_to t('navbar.logout', default: "Logout"), destroy_user_session_path, method: :delete, class: "btn btn-outline-danger" %>
+        <% else %>
+          <%= link_to t('navbar.login', default: "Login"), new_user_session_path, class: "btn btn-outline-success me-2" %>
+          <%= link_to t('navbar.register', default: "Register"), new_user_registration_path, class: "btn btn-outline-primary" %>
+        <% end %>
+        <%= link_to t("navbar.change_language"), url_for(locale: (I18n.locale == :en) ? :uk : :en), class: "btn btn-outline-secondary ms-2" %>
+      </div>
+    </div>
+  </div>
+</nav>

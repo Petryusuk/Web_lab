@@ -1,0 +1,9 @@
+<%= simple_form_for(@railway_train) do |f| %>
+  <%= f.input :name %>
+  <%= f.association :origin %>
+  <%= f.association :destination %>
+  <%= f.input :departure_time %>
+  <%= f.input :arrival_time %>
+
+  <%= f.button :submit, class: "btn-outline-success" %>
+<% end %>

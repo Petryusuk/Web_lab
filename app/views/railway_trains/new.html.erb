@@ -1,0 +1,11 @@
+<% content_for :title, "New railway train" %>
+
+<h1>New railway train</h1>
+
+<%= render "form", railway_train: @railway_train %>
+
+<br>
+
+<div>
+  <%= link_to "Back to railway trains", railway_trains_path %>
+</div>

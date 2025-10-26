@@ -1,0 +1,27 @@
+<div class="d-flex justify-content-between gap-3">
+  <div class="flex-grow-1 d-flex flex-column gap-3">
+    <div class="card">
+      <div class="card-body fw-bold h5 mb-0"><%= t('profile.tickets_title') %></div>
+    </div>
+    <% if @seats.present? %>
+      <div class="grid-seats">
+        <%= render partial: "account/profile/partials/shared/seat", collection: @seats %>
+      </div>
+    <% else %>
+      <div class="card">
+        <div class="card-body">
+          <p class="text-muted"><%= t('profile.no_tickets') %></p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="card user-info">
+    <div class="card-header"><%= t('profile.user_info') %></div>
+    <div class="card-body">
+      <%= @user.email %>
+    </div>
+    <div class="card-footer">
+      <%= link_to t('profile.edit'), edit_user_registration_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+</div>

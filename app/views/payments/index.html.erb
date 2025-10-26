@@ -1,0 +1,12 @@
+<% content_for :title, t('payments.index.title') %>
+
+<div class="d-flex justify-content-between fw-bold">
+  <div class="mb-3 h3 fw-bold"><%= t('payments.index.title') %></div>
+  <div>
+    <%= t('payments.index.found', count: @payments.count) %>
+  </div>
+</div>
+
+<div id="payments" class="d-flex flex-column gap-3">
+  <%= render partial: "payments/partials/shared/payment", collection: @payments %>
+</div>

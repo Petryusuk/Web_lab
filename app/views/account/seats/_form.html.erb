@@ -1,0 +1,12 @@
+<%= simple_form_for([:account, seat]) do |f| %>
+  <%= f.input :number, as: :integer %>
+
+  <%= f.association :wagon,
+        collection: Wagon.includes(:railway_train).all,
+        label_method: ->(w) { "Wagon ##{w.number} — Train: #{w.railway_train.name}" },
+        value_method: :id,
+        prompt: "Choose wagon" %>
+
+  <%= f.input :price %>
+  <%= f.button :submit, class: "btn-outline-success" %>
+<% end %>

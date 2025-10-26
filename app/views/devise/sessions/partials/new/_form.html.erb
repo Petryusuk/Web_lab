@@ -1,0 +1,45 @@
+<%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <h2 class="text-center mb-4"><%= t('devise.sessions.new.title') %></h2>
+
+        <div class="card">
+          <div class="card-body">
+
+            <%= f.input :email,
+                        as: :email,
+                        label: t('devise.sessions.new.email'),
+                        label_html: { class: "form-label" },
+                        input_html: { class: "form-control", autocomplete: "email" } %>
+
+            <%= f.input :password,
+                        label: t('devise.sessions.new.password'),
+                        label_html: { class: "form-label" },
+                        input_html: { class: "form-control", autocomplete: "current-password" } %>
+
+            <% if devise_mapping.rememberable? %>
+              <%= f.input :remember_me,
+                            as: :boolean,
+                            label: t('devise.sessions.new.remember_me'),
+                            label_html: { class: "form-check-label" },
+                            input_html: { class: "form-check-input" },
+                            wrapper_html: { class: "form-check p-0" } %>
+            <% end %>
+
+            <div class="d-grid mt-4">
+              <%= f.button :submit, t('devise.sessions.new.sign_in'), class: "btn btn-primary" %>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="text-center mt-4 text-muted">
+          <%= render "devise/shared/links" %>
+        </div>
+
+      </div>
+    </div>
+  </div>
+<% end %>

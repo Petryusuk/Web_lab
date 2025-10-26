@@ -1,0 +1,35 @@
+<%= link_to railway_trains_path, class: "text-white text-decoration-none" do %>
+  <div class="btn btn-primary mb-5">
+    <i class="bi bi-arrow-left-short"></i>
+  </div>
+<% end %>
+
+<h3 class="text-center fw-bold">
+  <i class="bi bi-train-front"></i>
+  <%= @railway_train.name %>
+</h3>
+<div class="d-flex justify-content-center align-items-center gap-3">
+  <div class="card">
+    <div class="card-body d-flex align-items-center gap-2">
+      <span class="material-symbols-outlined">
+        apartment
+      </span>
+      <%= @railway_train.origin.title %>
+    </div>
+    <div class="card-footer"><%= l(@railway_train.departure_time, format: :long) %></div>
+  </div>
+  <i class="bi bi-arrow-right fs-2"></i>
+  <div class="card">
+    <div class="card-body d-flex align-items-center gap-2">
+      <span class="material-symbols-outlined">
+        apartment
+      </span>
+      <%= @railway_train.destination.title  %>
+    </div>
+    <div class="card-footer"><%= l(@railway_train.arrival_time, format: :long) %></div>
+  </div>
+</div>
+
+<h3 class="fw-bold"><%= t('railway_trains.show.wagons_title', default: 'Wagons') %></h3>
+
+<%= render partial: "wagons/partials/shared/wagon", collection: @railway_train.wagons, as: :wagon %>

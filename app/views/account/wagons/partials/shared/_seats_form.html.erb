@@ -1,0 +1,23 @@
+<%= simple_form_for :payment, url: wagon_take_seats_path(wagon), method: :post, data: { controller: "seats"} do |f| %>
+  <%= f.input :user_id, as: :hidden, input_html: { value: current_user&.id } %>
+  <%= f.input :status, as: :hidden, input_html: { value: "pending" } %>
+  <%= hidden_field_tag "seat_ids[]", nil %>
+
+  <div class="d-flex gap-3">
+    <%= render "wagons/partials/shared/seats_in_wagon", wagon: wagon %>
+
+    <div class="summary-box d-none p-3 border rounded d-flex flex-column justify-content-between" data-seats-target="summary">
+      <div>
+        <div class="d-flex align-items-center gap-1 fw-bold h4">
+          <span class="material-symbols-outlined">
+            airline_seat_recline_extra
+          </span>
+          <%= t('seats_form.choosed') %>
+        </div>
+        <p><%= t('seats_form.summary') %>: <span data-seats-target="total">0</span> $</p>
+        <ul data-seats-target="list" class="list-unstyled mb-2"></ul>
+      </div>
+      <%= f.button :submit, t('seats_form.buy'), class: "btn btn-primary w-100" %>
+    </div>
+  </div>
+<% end %>

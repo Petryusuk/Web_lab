@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @route %>
+
+<div>
+  <%= link_to "Edit this route", edit_account_route_path(@route) %> |
+  <%= link_to "Back to routes", account_routes_path %>
+
+  <%= button_to "Destroy this route", account_route_path(@route), method: :delete %>
+</div>

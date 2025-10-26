@@ -1,0 +1,52 @@
+<div class="card">
+  <div class="card-body d-flex justify-content-between">
+    <div class="d-flex flex-column justify-content-between">
+      <div>
+        <h3 class="h3 fw-bold">
+          <%= t('payments.seat.seat_number', number: seat.number) %>
+          <span class="badge text-bg-<%= seat.is_paid? ? "success" : "warning" %>">
+            <%= t("payments.status.#{seat.is_paid? ? 'completed' : 'pending'}") %>
+          </span>
+        </h3>
+        <p class="m-0"><%= t('payments.seat.train_name', name: seat.railway_train.name) %></p>
+        <p><%= t('payments.seat.wagon_number', number: seat.wagon.number) %></p>
+      </div>
+
+      <% if !seat.is_paid? %>
+        <div class="d-flex gap-2">
+          <% if seat.payment.seats.count == 1 %>
+            <%= button_to t('profile.cancel'), account_payment_path(seat.payment), method: :delete, class: "btn btn-warning" %>
+          <% else %>
+            <%= button_to t('profile.cancel'), account_payment_cancel_seat_path(seat.payment), method: :post, class: "btn btn-warning", params: { seat_id: seat.id} %>
+          <% end %>
+          <%= link_to account_payment_path(seat.payment), class: "text-white text-decoration-none" do %>
+            <div class="btn btn-primary">
+              <%= t('profile.pay_for_this_ticket') %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+    <div class="d-flex flex-column justify-content-center align-items-center gap-3">
+      <div class="card">
+        <div class="card-body d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">
+            apartment
+          </span>
+          <%= seat.railway_train.origin.title %>
+        </div>
+        <div class="card-footer"><%= l(seat.railway_train.departure_time, format: :long) %></div>
+      </div>
+      <i class="bi bi-arrow-down fs-2"></i>
+      <div class="card">
+        <div class="card-body d-flex align-items-center gap-2">
+          <span class="material-symbols-outlined">
+            apartment
+          </span>
+          <%= seat.railway_train.destination.title %>
+        </div>
+        <div class="card-footer"><%= l(seat.railway_train.arrival_time, format: :long) %></div>
+      </div>
+    </div>
+  </div>
+</div>

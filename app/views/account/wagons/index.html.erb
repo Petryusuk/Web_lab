@@ -1,0 +1,9 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Wagons" %>
+
+<h1>Wagons</h1>
+
+<div id="wagons" class="d-flex flex-column gap-3">
+  <%= render partial: "account/wagons/wagon", collection: @wagons %>
+</div>

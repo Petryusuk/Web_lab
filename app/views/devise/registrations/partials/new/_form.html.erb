@@ -1,0 +1,41 @@
+<%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <h2 class="text-center mb-4"><%= t('devise.registrations.new.title') %></h2>
+
+        <div class="card">
+          <div class="card-body">
+
+            <%= f.input :email,
+                        as: :email,
+                        label: t('devise.registrations.new.email'),
+                        label_html: { class: "form-label" },
+                        input_html: { class: "form-control", autocomplete: "email" } %>
+
+            <%= f.input :password,
+                        label: t('devise.registrations.new.password'),
+                        label_html: { class: "form-label" },
+                        input_html: { class: "form-control", autocomplete: "new-password" } %>
+
+            <%= f.input :password_confirmation,
+                        label: t('devise.registrations.new.password_confirmation'),
+                        label_html: { class: "form-label" },
+                        input_html: { class: "form-control", autocomplete: "new-password" } %>
+
+            <div class="d-grid mt-4">
+              <%= f.button :submit, t('devise.registrations.new.sign_up'), class: "btn btn-primary" %>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="mt-3 text-center">
+          <%= render "devise/shared/links" %>
+        </div>
+
+      </div>
+    </div>
+  </div>
+<% end %>

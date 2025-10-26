@@ -1,0 +1,170 @@
+// Sassy
+:root {
+  --background-primary: #007bff;
+  --background-secondary: #6c757d;
+  --text-white: #ffffff;
+  --text-black: #000000;
+}
+
+.seat-group {
+  width: 10rem;
+}
+
+.seat-box {
+  width: 3rem;
+  height: 3rem;
+}
+
+input[type="checkbox"]:checked + label.seat-box {
+  @extend .text-white;
+
+  background-color: var(--background-primary) !important;
+}
+
+.train {
+  width: fit-content;
+}
+
+abbr[title=required] {
+  text-decoration: none;
+  color: rgb(234, 133.8, 143.4);
+}
+
+.seat-label {
+  @extend .border !optional;
+  @extend .rounded;
+  @extend .p-3;
+  @extend .seat-box;
+  @extend .d-flex;
+  @extend .align-items-center;
+  @extend .justify-content-center;
+  @extend .bg-secondary;
+  @extend .user-select-none;
+
+  margin: 0.25rem;
+  cursor: pointer;
+}
+
+.seat-label-booked {
+  @extend .text-white;
+  @extend .border !optional;
+  @extend .rounded;
+  @extend .p-3;
+  @extend .seat-box;
+  @extend .d-flex;
+  @extend .align-items-center;
+  @extend .justify-content-center;
+  @extend .user-select-none;
+  @extend .background-primary !optional;
+
+  margin: 0.25rem;
+}
+
+.seat-col {
+  @extend .col-6;
+  @extend .d-flex;
+  @extend .flex-column;
+  @extend .align-items-center;
+  @extend .justify-content-center;
+}
+
+.seat-group-container {
+  @extend .p-2;
+  @extend .text-black;
+}
+
+.seat-row {
+  @extend .row;
+  @extend .mb-5;
+  @extend .g-0;
+}
+
+.seat-last-row {
+  @extend .row;
+  @extend .justify-content-center;
+  @extend .g-0;
+}
+
+.seat-last-col {
+  @extend .col-6;
+  @extend .d-flex;
+  @extend .justify-content-center;
+}
+
+.wagon-scroll-container {
+  @extend .border !optional;
+  @extend .rounded;
+  @extend .overflow-auto;
+  @extend .py-3;
+
+  white-space: nowrap;
+}
+
+.seat-wrapper {
+  @extend .d-flex;
+  @extend .flex-nowrap;
+  @extend .px-2;
+
+  min-width: max-content;
+}
+
+.summary-box {
+  min-width: 20rem;
+}
+
+.user-info {
+  height: fit-content;
+}
+
+.grid-seats {
+  @extend .gap-3;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.flash-container {
+  position: fixed;
+  top: 4rem;
+  right: 1rem;
+  z-index: 1080;
+}
+
+.toast-custom {
+  opacity: 0;
+  animation: fade-in 0.5s ease-out forwards, fade-out 0.5s ease-in 2.5s forwards !important;
+  margin-bottom: 0.5rem;
+}
+
+/* Плавне з’явлення */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Плавне зникнення */
+@keyframes fade-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-10px); }
+}
+
+
+.payment-seat {
+  width: fit-content;
+}
+
+.railway-train-name:hover {
+  text-decoration: underline;
+}
+
+.icon-lg {
+  font-size: 4rem;
+}
+
+.rounded-image {
+  border-radius: 3rem;
+}
+
+.h-fit {
+  height: fit-content;
+}

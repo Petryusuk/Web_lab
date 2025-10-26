@@ -1,0 +1,61 @@
+<div class="container text-center">
+  <div class="wagon-scroll-container">
+    <div class="seat-wrapper">
+      <% wagon.seats.order(:number).each_slice(6) do |group| %>
+        <div class="seat-group-container">
+          <div class="seat-row">
+            <div class="seat-col">
+              <% (group[0..1] || []).each do |seat| %>
+                <% if seat.payment.blank? %>
+                  <%= check_box_tag "payment[seat_ids][]",
+                                      seat.id,
+                                      false,
+                                      id: "seat_ids_#{seat.id}",
+                                      class: "d-none seat-checkbox",
+                                      data: { price: seat.price } %>
+                  <%= label_tag "seat_ids_#{seat.id}", seat.number, class: "seat-label" %>
+                <% else %>
+                  <div class="seat-label-booked"><%= seat.number %></div>
+                <% end %>
+              <% end %>
+            </div>
+
+            <div class="seat-col">
+              <% (group[2..3] || []).each do |seat| %>
+                <% if seat.payment.blank? %>
+                  <%= check_box_tag "payment[seat_ids][]",
+                                      seat.id,
+                                      false,
+                                      id: "seat_ids_#{seat.id}",
+                                      class: "d-none seat-checkbox",
+                                      data: { price: seat.price } %>
+                  <%= label_tag "seat_ids_#{seat.id}", seat.number, class: "seat-label" %>
+                <% else %>
+                  <div class="seat-label-booked"><%= seat.number %></div>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="seat-last-row">
+            <% (group[4..5] || []).each do |seat| %>
+              <div class="seat-last-col">
+                <% if seat.payment.blank? %>
+                  <%= check_box_tag "payment[seat_ids][]",
+                                      seat.id,
+                                      false,
+                                      id: "seat_ids_#{seat.id}",
+                                      class: "d-none seat-checkbox",
+                                      data: { price: seat.price } %>
+                  <%= label_tag "seat_ids_#{seat.id}", seat.number, class: "seat-label" %>
+                <% else %>
+                  <div class="seat-label-booked"><%= seat.number %></div>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

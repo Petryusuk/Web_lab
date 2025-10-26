@@ -1,0 +1,20 @@
+<%= link_to account_wagon_path(wagon), id: dom_id(wagon), class: "card p-3 text-decoration-none" do %>
+  <div class="d-flex gap-3">
+
+    <p>
+      <strong>Number:</strong>
+      <%= wagon.number %>
+    </p>
+
+    <p>
+      <strong>Train name:</strong>
+      <%= wagon.railway_train.name %>
+    </p>
+
+    <p>
+      <strong>Seat count:</strong>
+      <%= wagon.seat_count %>
+    </p>
+
+  </div>
+<% end %>
